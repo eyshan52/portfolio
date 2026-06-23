@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eyshan.dev — Web Design & SEO for Growing Businesses</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F5F0',
+            coffee: '#2D2420',
+            accent: '#8C7B70',
+            neutral: '#C4B6A6',
+            decor: '#D4C5B0',
+            sand: '#E8E4DA',
+            'sand-dark': '#E6E1D6',
+          },
+          fontFamily: {
+            heading: ['Syne', 'sans-serif'],
+            body: ['Manrope', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Manrope', sans-serif; background: #F7F5F0; color: #2D2420; }
+
+    /* Grain Overlay */
+    .grain {
+      position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* Marquee */
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .marquee-track { animation: marquee 25s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* Spin */
+    @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .spin-slow { animation: spin-slow 12s linear infinite; }
+
+    /* Float */
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .float { animation: float 4s ease-in-out infinite; }
+    .float-delay { animation: float 4s ease-in-out 1s infinite; }
+
+    /* Pulse glow for WhatsApp */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+      50% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+    }
+    .whatsapp-pulse { animation: pulse-glow 2s ease-in-out infinite; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F7F5F0; }
+    ::-webkit-scrollbar-thumb { background: #C4B6A6; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8C7B70; }
+
+    /* Nav */
+    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+    /* Service card hover line */
+    .service-card::before {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+      background: #2D2420; transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .service-card:hover::before { width: 100%; }
+
+    /* Portfolio image overlay */
+    .portfolio-overlay {
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-card:hover .portfolio-img { transform: scale(1.05); }
+
+    /* Testimonial card */
+    .testimonial-card { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease; }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgb(0,0,0,0.08); }
+
+    /* Button hover */
+    .btn-primary { transition: background 0.3s ease, transform 0.2s ease; }
+    .btn-primary:hover { background: #8C7B70; transform: translateY(-1px); }
+    .btn-secondary { transition: background 0.3s ease, transform 0.2s ease; }
+    .btn-secondary:hover { background: #2D2420; color: #F7F5F0; transform: translateY(-1px); }
+
+    /* Stats counter */
+    @keyframes count-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="relative overflow-x-hidden">
+
+  <!-- Grain -->
+  <div class="grain"></div>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/923284121201?text=Hi%20Eyshan!%20I'm%20interested%20in%20your%20web%20design%20%26%20SEO%20services.%20Can%20we%20chat?"
+     target="_blank" rel="noopener"
+     class="whatsapp-pulse fixed bottom-6 right-6 z-40 flex items-center gap-2 bg-[#25D366] text-white px-5 py-3 rounded-full font-body font-medium text-sm shadow-lg hover:bg-[#20BD5A] transition-colors duration-300"
+     style="box-shadow: 0 4px 20px rgba(37,211,102,0.35);">
+    <iconify-icon icon="lucide:message-circle" width="20" height="20"></iconify-icon>
+    <span class="hidden sm:inline">Chat on WhatsApp</span>
+  </a>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-30 nav-blur bg-cream/80 border-b border-sand">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="font-heading font-semibold text-lg tracking-tight text-coffee">
+        Eyshan<span class="text-accent">.dev</span>
+      </a>
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#services" class="font-body text-sm text-coffee/70 hover:text-coffee transition-colors duration-150">Services</a>
+        <a href="#portfolio" class="font-body text-sm text-coffee/70 hover:text-coffee transition-colors duration-150">Portfolio</a>
+        <a href="#testimonials" class="font-body text-sm text-coffee/70 hover:text-coffee transition-colors duration-150">Testimonials</a>
+        <a href="https://wa.me/923284121201?text=Hi%20Eyshan!%20I'd%20like%20to%20book%20a%20free%2015-min%20call."
+           target="_blank" rel="noopener"
+           class="btn-primary bg-coffee text-cream px-5 py-2.5 rounded-full text-xs font-medium tracking-wide uppercase">
+          Book a Call
+        </a>
+      </div>
+      <!-- Mobile Menu Toggle -->
+      <button id="menuToggle" class="md:hidden text-coffee p-1">
+        <iconify-icon icon="lucide:menu" width="24" height="24" id="menuIcon"></iconify-icon>
+      </button>
+    </div>
+    <!-- Mobile Nav -->
+    <div id="mobileMenu" class="md:hidden hidden bg-cream/95 nav-blur border-t border-sand">
+      <div class="px-6 py-6 flex flex-col gap-4">
+        <a href="#services" class="font-body text-base text-coffee/70 hover:text-coffee transition-colors py-2 mobile-link">Services</a>
+        <a href="#portfolio" class="font-body text-base text-coffee/70 hover:text-coffee transition-colors py-2 mobile-link">Portfolio</a>
+        <a href="#testimonials" class="font-body text-base text-coffee/70 hover:text-coffee transition-colors py-2 mobile-link">Testimonials</a>
+        <a href="https://wa.me/923284121201?text=Hi%20Eyshan!%20I'd%20like%20to%20book%20a%20free%2015-min%20call."
+           target="_blank" rel="noopener"
+           class="btn-primary bg-coffee text-cream px-5 py-3 rounded-full text-xs font-medium tracking-wide uppercase text-center mt-2">
+          Book a Call
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen flex flex-col justify-center pt-24 pb-12 relative">
+    <div class="max-w-7xl mx-auto px-6 w-full">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <!-- Left Content -->
+        <div class="md:col-span-7 lg:col-span-8">
+          <!-- Status Badge -->
+          <div class="reveal flex items-center gap-2 mb-8">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+            </span>
+            <span class="font-body text-sm text-accent font-medium">Available for new projects</span>
+          </div>
+
+          <!-- Heading -->
+          <h1 class="reveal reveal-delay-1 font-heading text-5xl md:text-7xl lg:text-8xl font-medium tracking-tighter leading-[0.9] text-coffee mb-6">
+            Web design<br>& SEO
+            <span class="text-accent">for growing</span><br>businesses
+          </h1>
+
+          <!-- Description -->
+          <p class="reveal reveal-delay-2 font-body font-light text-lg md:text-xl text-coffee/70 leading-relaxed max-w-xl mb-10">
+            I help small businesses look professional online and rank on Google — so you get more customers without spending on ads.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="reveal reveal-delay-3 flex flex-wrap gap-4">
+            <a href="https://wa.me/923284121201?text=Hi%20Eyshan!%20I'd%20like%20to%20book%20a%20free%2015-min%20call%20about%20my%20project."
+               target="_blank" rel="noopener"
+               class="btn-primary bg-coffee text-cream px-8 py-4 rounded-full text-xs font-medium tracking-widest uppercase flex items-center gap-2">
+              <iconify-icon icon="lucide:phone" width="16" height="16"></iconify-icon>
+              Book a free 15-min call
+            </a>
+            <a href="#portfolio"
+               class="btn-secondary border border-coffee/20 text-coffee px-8 py-4 rounded-full text-xs font-medium tracking-widest uppercase flex items-center gap-2">
+              See my work
+              <iconify-icon icon="lucide:arrow-down" width="16" height="16"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual -->
+        <div class="md:col-span-5 lg:col-span-4 relative hidden md:flex items-center justify-center">
+          <div class="relative w-full aspect-square max-w-xs">
+            <!-- Decorative Circle -->
+            <div class="absolute inset-0 border border-sand rounded-full"></div>
+            <div class="absolute inset-4 border border-dashed border-decor rounded-full spin-slow"></div>
+
+            <!-- Center Image -->
+            <div class="absolute inset-8 rounded-full overflow-hidden border-2 border-sand">
+              <img src="image.png"
+                   alt="Eyshan - Web Developer & SEO Expert"
+                   class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+            </div>
+
+            <!-- Floating Stats -->
+            <div class="absolute -top-2 right-4 bg-coffee text-cream px-4 py-2 rounded-lg float">
+              <span class="font-heading font-medium text-sm">1.5+ yrs</span>
+              <p class="font-body text-[10px] text-cream/60">Experience</p>
+            </div>
+            <div class="absolute -bottom-2 left-4 bg-coffee text-cream px-4 py-2 rounded-lg float-delay">
+              <span class="font-heading font-medium text-sm">50+</span>
+              <p class="font-body text-[10px] text-cream/60">Projects</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-accent">
+      <span class="font-body text-[10px] tracking-widest uppercase">Scroll</span>
+      <div class="w-px h-8 bg-gradient-to-b from-accent to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="border-y border-sand py-4 overflow-hidden bg-sand-dark/30">
+    <div class="flex whitespace-nowrap">
+      <div class="marquee-track flex items-center gap-8">
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">Website Design</span>
+        <span class="text-decor">✦</span>
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">SEO Optimization</span>
+        <span class="text-decor">✦</span>
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">Webflow</span>
+        <span class="text-decor">✦</span>
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">WordPress</span>
+        <span class="text-decor">✦</span>
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">SEO Audit</span>
+        <span class="text-decor">✦</span>
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">Website Redesign</span>
+        <span class="text-decor">✦</span>
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">Keyword Research</span>
+        <span class="text-decor">✦</span>
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">Link Building</span>
+        <span class="text-decor">✦</span>
+        <!-- Duplicate -->
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">Website Design</span>
+        <span class="text-decor">✦</span>
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">SEO Optimization</span>
+        <span class="text-decor">✦</span>
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">Webflow</span>
+        <span class="text-decor">✦</span>
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">WordPress</span>
+        <span class="text-decor">✦</span>
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">SEO Audit</span>
+        <span class="text-decor">✦</span>
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">Website Redesign</span>
+        <span class="text-decor">✦</span>
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">Keyword Research</span>
+        <span class="text-decor">✦</span>
+        <span class="font-heading text-xl font-medium tracking-tight text-coffee/30">Link Building</span>
+        <span class="text-decor">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <section id="services" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="reveal mb-16 max-w-2xl">
+        <span class="font-body text-xs tracking-widest uppercase text-accent mb-4 block">What I offer</span>
+        <h2 class="font-heading text-4xl md:text-5xl font-medium tracking-tighter leading-[1.1] text-coffee mb-4">
+          Services & pricing
+        </h2>
+        <p class="font-body font-light text-base text-coffee/70 leading-relaxed">
+          Transparent pricing, no hidden fees. Every project starts with a free consultation so we can find the right fit.
+        </p>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Service 1: Website Design -->
+        <div class="reveal service-card relative bg-cream border border-sand rounded-2xl p-8 hover:bg-sand-dark/30 transition-colors duration-300 overflow-hidden group">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 bg-coffee/5 rounded-xl flex items-center justify-center">
+              <iconify-icon icon="lucide:monitor" width="24" height="24" class="text-coffee"></iconify-icon>
+            </div>
+            <span class="font-heading text-2xl font-medium tracking-tight text-coffee">From $450</span>
+          </div>
+          <h3 class="font-heading text-xl font-medium tracking-tight text-coffee mb-3">Website Design</h3>
+          <p class="font-body font-light text-sm text-coffee/70 leading-relaxed mb-6">
+            Clean, fast, mobile-ready websites that look professional and convert visitors into customers. Built on WordPress or Webflow.
+          </p>
+          <div class="flex items-center gap-2 text-accent group-hover:text-coffee transition-colors">
+            <a href="https://wa.me/923284121201?text=Hi%20Eyshan!%20I'm%20interested%20in%20your%20Website%20Design%20package%20(from%20%24350)."
+               target="_blank" rel="noopener"
+               class="font-body text-xs tracking-widest uppercase font-medium">Get Started</a>
+            <iconify-icon icon="lucide:arrow-right" width="14" height="14" class="transition-transform duration-300 group-hover:translate-x-1"></iconify-icon>
+          </div>
+        </div>
+
+        <!-- Service 2: SEO Monthly -->
+        <div class="reveal reveal-delay-1 service-card relative bg-coffee border border-coffee rounded-2xl p-8 hover:bg-coffee/95 transition-colors duration-300 overflow-hidden group">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 bg-cream/10 rounded-xl flex items-center justify-center">
+              <iconify-icon icon="lucide:trending-up" width="24" height="24" class="text-cream"></iconify-icon>
+            </div>
+            <span class="font-heading text-2xl font-medium tracking-tight text-cream">From $500<span class="text-base text-cream/50">/mo</span></span>
+          </div>
+          <h3 class="font-heading text-xl font-medium tracking-tight text-cream mb-3">SEO Monthly Package</h3>
+          <p class="font-body font-light text-sm text-cream/60 leading-relaxed mb-6">
+            Rank higher on Google and get consistent organic traffic. Keyword research, on-page SEO, link building, and monthly reports.
+          </p>
+          <div class="flex items-center gap-2 text-neutral group-hover:text-cream transition-colors">
+            <a href="https://wa.me/923284121201?text=Hi%20Eyshan!%20I'm%20interested%20in%20your%20SEO%20Monthly%20Package%20(from%20%24200%2Fmo)."
+               target="_blank" rel="noopener"
+               class="font-body text-xs tracking-widest uppercase font-medium">Get Started</a>
+            <iconify-icon icon="lucide:arrow-right" width="14" height="14" class="transition-transform duration-300 group-hover:translate-x-1"></iconify-icon>
+          </div>
+          <!-- Popular badge -->
+          <div class="absolute top-4 right-4 bg-accent text-cream text-[10px] font-medium tracking-widest uppercase px-3 py-1 rounded-full">Popular</div>
+        </div>
+
+        <!-- Service 3: SEO Audit -->
+        <div class="reveal reveal-delay-2 service-card relative bg-cream border border-sand rounded-2xl p-8 hover:bg-sand-dark/30 transition-colors duration-300 overflow-hidden group">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 bg-coffee/5 rounded-xl flex items-center justify-center">
+              <iconify-icon icon="lucide:search" width="24" height="24" class="text-coffee"></iconify-icon>
+            </div>
+            <span class="font-heading text-2xl font-medium tracking-tight text-coffee">$199 <span class="text-base text-coffee/50">one-time</span></span>
+          </div>
+          <h3 class="font-heading text-xl font-medium tracking-tight text-coffee mb-3">SEO Audit</h3>
+          <p class="font-body font-light text-sm text-coffee/70 leading-relaxed mb-6">
+            A full review of your website to find exactly what is stopping you from ranking. Includes a written action plan you can use.
+          </p>
+          <div class="flex items-center gap-2 text-accent group-hover:text-coffee transition-colors">
+            <a href="https://wa.me/923284121201?text=Hi%20Eyshan!%20I'd%20like%20to%20get%20an%20SEO%20Audit%20for%20my%20website%20(%2499)."
+               target="_blank" rel="noopener"
+               class="font-body text-xs tracking-widest uppercase font-medium">Get Started</a>
+            <iconify-icon icon="lucide:arrow-right" width="14" height="14" class="transition-transform duration-300 group-hover:translate-x-1"></iconify-icon>
+          </div>
+        </div>
+
+        <!-- Service 4: Website Redesign -->
+        <div class="reveal reveal-delay-3 service-card relative bg-cream border border-sand rounded-2xl p-8 hover:bg-sand-dark/30 transition-colors duration-300 overflow-hidden group">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 bg-coffee/5 rounded-xl flex items-center justify-center">
+              <iconify-icon icon="lucide:refresh-cw" width="24" height="24" class="text-coffee"></iconify-icon>
+            </div>
+            <span class="font-heading text-2xl font-medium tracking-tight text-coffee">From $250</span>
+          </div>
+          <h3 class="font-heading text-xl font-medium tracking-tight text-coffee mb-3">Website Redesign</h3>
+          <p class="font-body font-light text-sm text-coffee/70 leading-relaxed mb-6">
+            Already have a website but it looks outdated or isn't converting? I'll refresh the design and improve the user experience.
+          </p>
+          <div class="flex items-center gap-2 text-accent group-hover:text-coffee transition-colors">
+            <a href="https://wa.me/923284121201?text=Hi%20Eyshan!%20I'm%20interested%20in%20a%20Website%20Redesign%20(from%20%24250)."
+               target="_blank" rel="noopener"
+               class="font-body text-xs tracking-widest uppercase font-medium">Get Started</a>
+            <iconify-icon icon="lucide:arrow-right" width="14" height="14" class="transition-transform duration-300 group-hover:translate-x-1"></iconify-icon>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <div class="border-y border-sand bg-sand-dark/30 py-12">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="reveal">
+          <span class="font-heading text-4xl md:text-5xl font-medium tracking-tighter text-coffee">50+</span>
+          <p class="font-body text-sm text-coffee/50 mt-1">Projects Delivered</p>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <span class="font-heading text-4xl md:text-5xl font-medium tracking-tighter text-coffee">30+</span>
+          <p class="font-body text-sm text-coffee/50 mt-1">Happy Clients</p>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <span class="font-heading text-4xl md:text-5xl font-medium tracking-tighter text-coffee">1.5+</span>
+          <p class="font-body text-sm text-coffee/50 mt-1">Years Experience</p>
+        </div>
+        <div class="reveal reveal-delay-3">
+          <span class="font-heading text-4xl md:text-5xl font-medium tracking-tighter text-coffee">100%</span>
+          <p class="font-body text-sm text-coffee/50 mt-1">Client Satisfaction</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="reveal mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <span class="font-body text-xs tracking-widest uppercase text-accent mb-4 block">Portfolio</span>
+          <h2 class="font-heading text-4xl md:text-5xl font-medium tracking-tighter leading-[1.1] text-coffee">
+            Recent projects
+          </h2>
+        </div>
+        <p class="font-body font-light text-base text-coffee/70 leading-relaxed max-w-sm">
+          A selection of websites and SEO projects I've delivered for businesses around the world.
+        </p>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Project 1 -->
+        
+        <div class="reveal portfolio-card group cursor-pointer rounded-2xl overflow-hidden border border-sand bg-cream">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="https://picsum.photos/seed/dental-clinic-web/600/450.jpg"
+                 alt="Patches Website"
+                 class="portfolio-img w-full h-full object-cover transition-transform duration-500">
+            <div class="portfolio-overlay absolute inset-0 bg-coffee/60 flex items-center justify-center">
+              <span class="text-cream font-body text-xs tracking-widest uppercase font-medium flex items-center gap-2">
+                View Project <iconify-icon icon="lucide:arrow-up-right" width="14" height="14"></iconify-icon>
+              </span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] tracking-widest uppercase text-accent font-medium">Web Design</span>
+              <span class="text-decor">·</span>
+              <span class="text-[10px] tracking-widest uppercase text-accent font-medium"></span>
+            </div>
+            <h3 class="font-heading text-lg font-medium tracking-tight text-coffee">DentalCare Clinic</h3>
+            <p class="font-body font-light text-sm text-coffee/60 mt-1">Healthcare website — PAKISTAN</p>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="reveal reveal-delay-1 portfolio-card group cursor-pointer rounded-2xl overflow-hidden border border-sand bg-cream">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="project-2.png"
+                 alt="Bloom Florist Website"
+                 class="portfolio-img w-full h-full object-cover transition-transform duration-500">
+            <div class="portfolio-overlay absolute inset-0 bg-coffee/60 flex items-center justify-center">
+              <span class="text-cream font-body text-xs tracking-widest uppercase font-medium flex items-center gap-2">
+                View Project <iconify-icon icon="lucide:arrow-up-right" width="14" height="14"></iconify-icon>
+              </span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] tracking-widest uppercase text-accent font-medium">SEO</span>
+              <span class="text-decor">·</span>
+              <span class="text-[10px] tracking-widest uppercase text-accent font-medium">Monthly</span>
+            </div>
+            <h3 class="font-heading text-lg font-medium tracking-tight text-coffee">Bloom Florist</h3>
+            <p class="font-body font-light text-sm text-coffee/60 mt-1">First-page Google ranking in 2 months — USA</p>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="reveal reveal-delay-2 portfolio-card group cursor-pointer rounded-2xl overflow-hidden border border-sand bg-cream">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="project-3.png"
+                 alt="FitPro Coaching Website"
+                 class="portfolio-img w-full h-full object-cover transition-transform duration-500">
+            <div class="portfolio-overlay absolute inset-0 bg-coffee/60 flex items-center justify-center">
+              <span class="text-cream font-body text-xs tracking-widest uppercase font-medium flex items-center gap-2">
+                View Project <iconify-icon icon="lucide:arrow-up-right" width="14" height="14"></iconify-icon>
+              </span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] tracking-widest uppercase text-accent font-medium">Redesign</span>
+              <span class="text-decor">·</span>
+              <span class="text-[10px] tracking-widest uppercase text-accent font-medium">Webflow</span>
+            </div>
+            <h3 class="font-heading text-lg font-medium tracking-tight text-coffee">FitPro Coaching</h3>
+            <p class="font-body font-light text-sm text-coffee/60 mt-1">Complete redesign with 3x more conversions — AUS</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="py-24 bg-coffee relative overflow-hidden">
+    <!-- Decorative -->
+    <div class="absolute top-0 right-0 w-64 h-64 bg-cream/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-48 h-48 bg-cream/5 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="reveal mb-16 text-center">
+        <span class="font-body text-xs tracking-widest uppercase text-neutral mb-4 block">How it works</span>
+        <h2 class="font-heading text-4xl md:text-5xl font-medium tracking-tighter leading-[1.1] text-cream">
+          Simple, stress-free process
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="reveal text-center">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full border border-cream/20 flex items-center justify-center">
+            <span class="font-heading text-2xl font-medium text-cream">1</span>
+          </div>
+          <h3 class="font-heading text-base font-medium text-cream mb-2">Free Chat</h3>
+          <p class="font-body font-light text-sm text-cream/50 leading-relaxed">We hop on a quick 15-min call to discuss your goals and needs.</p>
+        </div>
+        <div class="reveal reveal-delay-1 text-center">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full border border-cream/20 flex items-center justify-center">
+            <span class="font-heading text-2xl font-medium text-cream">2</span>
+          </div>
+          <h3 class="font-heading text-base font-medium text-cream mb-2">Custom Plan</h3>
+          <p class="font-body font-light text-sm text-cream/50 leading-relaxed">I send you a clear proposal with scope, timeline, and pricing.</p>
+        </div>
+        <div class="reveal reveal-delay-2 text-center">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full border border-cream/20 flex items-center justify-center">
+            <span class="font-heading text-2xl font-medium text-cream">3</span>
+          </div>
+          <h3 class="font-heading text-base font-medium text-cream mb-2">Build & Launch</h3>
+          <p class="font-body font-light text-sm text-cream/50 leading-relaxed">I design, develop, and launch your site — with revisions along the way.</p>
+        </div>
+        <div class="reveal reveal-delay-3 text-center">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full border border-cream/20 flex items-center justify-center">
+            <span class="font-heading text-2xl font-medium text-cream">4</span>
+          </div>
+          <h3 class="font-heading text-base font-medium text-cream mb-2">Grow</h3>
+          <p class="font-body font-light text-sm text-cream/50 leading-relaxed">Your site goes live and SEO starts bringing in organic traffic.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="reveal mb-16">
+        <span class="font-body text-xs tracking-widest uppercase text-accent mb-4 block">Testimonials</span>
+        <h2 class="font-heading text-4xl md:text-5xl font-medium tracking-tighter leading-[1.1] text-coffee">
+          What clients say
+        </h2>
+      </div>
+
+      <!-- Testimonials Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Testimonial 1 -->
+        <div class="reveal testimonial-card bg-sand-dark/30 border border-sand rounded-2xl p-8">
+          <div class="flex gap-1 mb-6">
+            <iconify-icon icon="lucide:star" width="16" height="16" class="text-accent"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" height="16" class="text-accent"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" height="16" class="text-accent"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" height="16" class="text-accent"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" height="16" class="text-accent"></iconify-icon>
+          </div>
+          <blockquote class="font-body font-light text-base text-coffee/80 leading-relaxed mb-8">
+            "Eyshan delivered our new website in under a week. It looks amazing and our bookings have gone up noticeably since launch. Very professional to work with."
+          </blockquote>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-coffee rounded-full flex items-center justify-center">
+              <span class="font-heading text-sm font-medium text-cream">JM</span>
+            </div>
+            <div>
+              <p class="font-body text-sm font-medium text-coffee">James Mitchell</p>
+              <p class="font-body text-xs text-coffee/50">Owner, DentalCare Clinic — UK</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="reveal reveal-delay-1 testimonial-card bg-sand-dark/30 border border-sand rounded-2xl p-8">
+          <div class="flex gap-1 mb-6">
+            <iconify-icon icon="lucide:star" width="16" height="16" class="text-accent"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" height="16" class="text-accent"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" height="16" class="text-accent"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" height="16" class="text-accent"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" height="16" class="text-accent"></iconify-icon>
+          </div>
+          <blockquote class="font-body font-light text-base text-coffee/80 leading-relaxed mb-8">
+            "We were invisible on Google before. Within 2 months Eyshan had us ranking on the first page. The monthly reports are clear and I can see exactly what's improving."
+          </blockquote>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center">
+              <span class="font-heading text-sm font-medium text-cream">SR</span>
+            </div>
+            <div>
+              <p class="font-body text-sm font-medium text-coffee">Sarah Reynolds</p>
+              <p class="font-body text-xs text-coffee/50">Owner, Bloom Florist — USA</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-24 bg-coffee relative overflow-hidden">
+    <!-- Decorative elements -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cream/[0.03] rounded-full blur-3xl"></div>
+
+    <div class="max-w-3xl mx-auto px-6 text-center relative z-10">
+      <div class="reveal">
+        <span class="font-body text-xs tracking-widest uppercase text-neutral mb-6 block">Let's Talk</span>
+        <h2 class="font-heading text-4xl md:text-6xl font-medium tracking-tighter leading-[0.95] text-cream mb-6">
+          Ready to grow<br>your business?
+        </h2>
+        <p class="font-body font-light text-lg text-cream/60 leading-relaxed mb-10 max-w-lg mx-auto">
+          Book a free 15-minute call. No pressure, no jargon — just a quick chat to see if I can help.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="https://wa.me/923284121201?text=Hi%20Eyshan!%20I'd%20like%20to%20book%20a%20free%2015-min%20call%20to%20discuss%20my%20project."
+             target="_blank" rel="noopener"
+             class="btn-primary bg-cream text-coffee px-8 py-4 rounded-full text-xs font-medium tracking-widest uppercase flex items-center gap-2 w-full sm:w-auto justify-center">
+            <iconify-icon icon="lucide:message-circle" width="16" height="16"></iconify-icon>
+            Chat on WhatsApp
+          </a>
+          <a href="mailto:eyshanmalik65@gmail.com"
+             class="btn-secondary border border-cream/20 text-cream px-8 py-4 rounded-full text-xs font-medium tracking-widest uppercase flex items-center gap-2 w-full sm:w-auto justify-center">
+            <iconify-icon icon="lucide:mail" width="16" height="16"></iconify-icon>
+            Send an Email
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-sand py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
+
+        <!-- Brand -->
+        <div class="md:col-span-5">
+          <a href="#" class="font-heading font-semibold text-xl tracking-tight text-coffee inline-block mb-4">
+            Eyshan<span class="text-accent">.dev</span>
+          </a>
+          <p class="font-body font-light text-sm text-coffee/60 leading-relaxed max-w-sm mb-6">
+            Web design & SEO for growing businesses. Helping small businesses look professional online and rank on Google.
+          </p>
+          <a href="https://wa.me/923284121201?text=Hi%20Eyshan!%20I%20visited%20your%20website%20and%20would%20like%20to%20discuss%20a%20project."
+             target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 bg-[#25D366] text-white px-5 py-2.5 rounded-full text-xs font-medium tracking-wide hover:bg-[#20BD5A] transition-colors">
+            <iconify-icon icon="lucide:message-circle" width="14" height="14"></iconify-icon>
+            WhatsApp Me
+          </a>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3">
+          <h4 class="font-heading text-sm font-medium text-coffee mb-4 tracking-tight">Quick Links</h4>
+          <div class="flex flex-col gap-3">
+            <a href="#services" class="font-body text-sm text-coffee/60 hover:text-coffee transition-colors">Services</a>
+            <a href="#portfolio" class="font-body text-sm text-coffee/60 hover:text-coffee transition-colors">Portfolio</a>
+            <a href="#testimonials" class="font-body text-sm text-coffee/60 hover:text-coffee transition-colors">Testimonials</a>
+            <a href="https://wa.me/923284121201" target="_blank" rel="noopener" class="font-body text-sm text-coffee/60 hover:text-coffee transition-colors">Book a Call</a>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="md:col-span-4">
+          <h4 class="font-heading text-sm font-medium text-coffee mb-4 tracking-tight">Get in Touch</h4>
+          <div class="flex flex-col gap-3">
+            <a href="mailto:hello@eyshan.dev" class="font-body text-sm text-coffee/60 hover:text-coffee transition-colors flex items-center gap-2">
+              <iconify-icon icon="lucide:mail" width="14" height="14"></iconify-icon>
+              eyshanmalik65@gmail.com
+            </a>
+            <a href="https://wa.me/923284121201" target="_blank" rel="noopener" class="font-body text-sm text-coffee/60 hover:text-coffee transition-colors flex items-center gap-2">
+              <iconify-icon icon="lucide:phone" width="14" height="14"></iconify-icon>
+              +92 328 412 1201
+            </a>
+            <a href="https://www.linkedin.com/in/eyshan-frasat" target="_blank" rel="noopener" class="font-body text-sm text-coffee/60 hover:text-coffee transition-colors flex items-center gap-2">
+              <iconify-icon icon="lucide:linkedin" width="14" height="14"></iconify-icon>
+              LinkedIn Profile
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-sand pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="font-body text-xs text-coffee/40">© 2025 Eyshan.dev. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="https://www.linkedin.com/in/eyshan-frasat" target="_blank" rel="noopener"
+             class="w-9 h-9 rounded-full border border-sand flex items-center justify-center text-coffee/50 hover:text-coffee hover:border-accent transition-all">
+            <iconify-icon icon="lucide:linkedin" width="16" height="16"></iconify-icon>
+          </a>
+          <a href="https://wa.me/923284121201" target="_blank" rel="noopener"
+             class="w-9 h-9 rounded-full border border-sand flex items-center justify-center text-coffee/50 hover:text-coffee hover:border-accent transition-all">
+            <iconify-icon icon="lucide:message-circle" width="16" height="16"></iconify-icon>
+          </a>
+          <a href="mailto:hello@eyshan.dev"
+             class="w-9 h-9 rounded-full border border-sand flex items-center justify-center text-coffee/50 hover:text-coffee hover:border-accent transition-all">
+            <iconify-icon icon="lucide:mail" width="16" height="16"></iconify-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    let menuOpen = false;
+
+    menuToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('hidden');
+      menuIcon.setAttribute('icon', menuOpen ? 'lucide:x' : 'lucide:menu');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuOpen = false;
+        menuIcon.setAttribute('icon', 'lucide:menu');
+      });
+    });
+
+    // Scroll reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // Navbar background on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        nav.classList.add('shadow-sm');
+      } else {
+        nav.classList.remove('shadow-sm');
+      }
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
